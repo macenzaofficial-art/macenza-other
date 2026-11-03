@@ -393,6 +393,7 @@ const JobDetails = () => {
           coverLetter: formData.coverLetter,
           resumeUrl: publicUrl,
           jobId: (job && (job.id || job._id)) !== 'general' ? (job.id || job._id) : null,
+          jobTitle: job?.title || 'General Application',
           captchaToken: token
         })
       });

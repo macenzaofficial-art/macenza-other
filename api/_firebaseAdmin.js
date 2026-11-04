@@ -1,17 +1,23 @@
-import admin from 'firebase-admin';
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getMessaging } from 'firebase-admin/messaging';
 
 /**
- * Singleton Firebase Admin initializer.
- * Ensures initializeApp is called only once across serverless container invocations.
+ * Singleton Firebase Admin App Initializer.
+ * Compatible with Vercel Serverless Functions.
+ *
+ * Uses modern modular Firebase Admin API:
+ * - initializeApp, cert from 'firebase-admin/app'
+ * - getMessaging from 'firebase-admin/messaging'
  *
  * Reads:
  * - FIREBASE_PROJECT_ID
  * - FIREBASE_CLIENT_EMAIL
  * - FIREBASE_PRIVATE_KEY
  */
-export function getFirebaseAdmin() {
-  if (admin.apps && admin.apps.length > 0) {
-    return admin;
+export function getFirebaseAdminApp() {
+  const existingApps = getApps();
+  if (existingApps.length > 0) {
+    return existingApps[0];
   }
 
   const projectId = process.env.FIREBASE_PROJECT_ID;
@@ -23,24 +29,52 @@ export function getFirebaseAdmin() {
     return null;
   }
 
-  // Handle escaped newline strings commonly introduced in Vercel environment variables
-  if (typeof privateKey === 'string' && privateKey.includes('\\n')) {
-    privateKey = privateKey.replace(/\\n/g, '\n');
+  // Handle escaped newline strings and strip surrounding quotes commonly introduced in Vercel environment variables
+  if (typeof privateKey === 'string') {
+    privateKey = privateKey.trim();
+    if (
+      (privateKey.startsWith('"') && privateKey.endsWith('"')) ||
+      (privateKey.startsWith("'") && privateKey.endsWith("'"))
+    ) {
+      privateKey = privateKey.slice(1, -1);
+    }
+    if (privateKey.includes('\\n')) {
+      privateKey = privateKey.replace(/\\n/g, '\n');
+    }
   }
 
   try {
-    admin.initializeApp({
-      credential: admin.credential.cert({
+    const app = initializeApp({
+      credential: cert({
         projectId,
         clientEmail,
         privateKey,
       }),
     });
-    return admin;
+    return app;
   } catch (error) {
     console.error('[FirebaseAdmin] Failed to initialize Firebase Admin SDK:', error.message);
     return null;
   }
 }
 
-export default getFirebaseAdmin;
+/**
+ * Retrieves the Firebase Messaging service instance for the initialized app.
+ */
+export function getFirebaseMessaging() {
+  try {
+    const app = getFirebaseAdminApp();
+    if (!app) {
+      return null;
+    }
+    return getMessaging(app);
+  } catch (error) {
+    console.error('[FirebaseAdmin] Failed to get Firebase Messaging service:', error.message);
+    return null;
+  }
+}
+
+// Backwards compatibility alias
+export const getFirebaseAdmin = getFirebaseAdminApp;
+
+export default getFirebaseMessaging;

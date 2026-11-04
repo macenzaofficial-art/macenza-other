@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { getFirebaseAdmin } from './_firebaseAdmin.js';
+import { getFirebaseMessaging } from './_firebaseAdmin.js';
 
 let supabaseClient = null;
 
@@ -126,8 +126,8 @@ export default async function handler(req, res) {
  * Prunes expired or invalid tokens automatically.
  */
 async function dispatchFcmNotification({ supabase, applicationId, candidateName, jobId, jobTitle }) {
-  const admin = getFirebaseAdmin();
-  if (!admin) {
+  const messaging = getFirebaseMessaging();
+  if (!messaging) {
     // Missing credentials or failed initialization; already logged inside getFirebaseAdmin
     return;
   }
@@ -204,8 +204,8 @@ async function dispatchFcmNotification({ supabase, applicationId, candidateName,
     tokens: tokens,
   };
 
-  // 4. Send Multicast via Firebase Admin SDK
-  const response = await admin.messaging().sendEachForMulticast(message);
+  // 4. Send Multicast via Firebase Messaging
+  const response = await messaging.sendEachForMulticast(message);
 
   // 5. Safely handle expired / invalid tokens
   const invalidTokens = [];

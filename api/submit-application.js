@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import crypto from 'crypto';
 import { getFirebaseMessaging } from './_firebaseAdmin.js';
 
 let supabaseClient = null;
@@ -71,11 +72,13 @@ export default async function handler(req, res) {
     }
 
     const supabase = getSupabaseClient();
+    const applicationId = crypto.randomUUID();
 
-    // 2. Insert application record into Supabase and retrieve the generated ID
-    const { data: insertedApp, error: insertError } = await supabase
+    // 2. Insert application record into Supabase (pure insert without .select() to prevent RLS read restrictions)
+    const { error: insertError } = await supabase
       .from('applications')
       .insert([{
+        id: applicationId,
         candidate_name: candidateName || '',
         email: email || '',
         phone: phone || '',
@@ -86,15 +89,11 @@ export default async function handler(req, res) {
         cover_letter: coverLetter || '',
         resume_url: resumeUrl || '',
         job_id: jobId || null
-      }])
-      .select('id')
-      .single();
+      }]);
 
     if (insertError) {
       throw insertError;
     }
-
-    const applicationId = insertedApp?.id;
 
     // 3. Dispatch Push Notification via Firebase Cloud Messaging (Isolated / Non-blocking)
     try {

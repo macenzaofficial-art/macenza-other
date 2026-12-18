@@ -21,13 +21,21 @@ const Navbar = () => {
     { name: "Contact", path: "/contact" }
   ];
 
+  const isHome = currentPath === '/';
+
   const isActive = (item) => {
     return currentPath === item.path;
   };
 
   return (
     <>
-      <nav className="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 w-[92%] h-[64px] sm:h-[78px] glass-morphism rounded-full px-4 sm:px-8 flex items-center justify-between z-[9999] pointer-events-auto shadow-xl">
+      <nav
+        className={
+          isHome
+            ? "fixed top-0 left-0 right-0 w-full h-[64px] bg-white/95 backdrop-blur-md border-b border-black/5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] px-4 md:top-6 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-[92%] md:h-[78px] md:glass-morphism md:rounded-full md:px-8 md:shadow-xl flex items-center justify-between z-[9999] pointer-events-auto"
+            : "fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 w-[92%] h-[64px] sm:h-[78px] glass-morphism rounded-full px-4 sm:px-8 flex items-center justify-between z-[9999] pointer-events-auto shadow-xl"
+        }
+      >
         {/* Brand Logo */}
         <div className="flex items-center gap-2">
           <Link to="/" className="flex items-center gap-2">
@@ -54,8 +62,15 @@ const Navbar = () => {
         </div>
 
         {/* Get Started Button & Mobile Menu Toggle */}
-        <div className="flex items-center gap-4">
-          <Link to="/contact" className="hidden md:block px-6 py-3 bg-primary text-white rounded-full font-bold text-sm glow-blue hover:bg-primary-dark transition-all duration-300 active:scale-95 text-center">
+        <div className="flex items-center gap-3 md:gap-4">
+          <Link
+            to="/contact"
+            className={
+              isHome
+                ? "px-4 py-2 md:px-6 md:py-3 bg-primary text-white rounded-full font-bold text-xs md:text-sm glow-blue hover:bg-primary-dark transition-all duration-300 active:scale-95 text-center whitespace-nowrap"
+                : "hidden md:block px-6 py-3 bg-primary text-white rounded-full font-bold text-sm glow-blue hover:bg-primary-dark transition-all duration-300 active:scale-95 text-center"
+            }
+          >
             Get Started
           </Link>
           <button 
@@ -74,7 +89,11 @@ const Navbar = () => {
 
       {/* Mobile Menu Drawer (Sibling to prevent nested backdrop-filter rendering bug) */}
       {isMobileMenuOpen && (
-        <div className="fixed top-[114px] left-1/2 -translate-x-1/2 w-[92%] glass-morphism rounded-3xl p-6 flex flex-col gap-4 lg:hidden pointer-events-auto z-[9998] animate-in fade-in slide-in-from-top-4 duration-300 shadow-2xl">
+        <div
+          className={`fixed ${
+            isHome ? 'top-[76px]' : 'top-[114px]'
+          } left-1/2 -translate-x-1/2 w-[92%] glass-morphism rounded-3xl p-6 flex flex-col gap-4 lg:hidden pointer-events-auto z-[9998] animate-in fade-in slide-in-from-top-4 duration-300 shadow-2xl`}
+        >
           {navItems.map((item) => (
             <Link 
               key={item.name} 

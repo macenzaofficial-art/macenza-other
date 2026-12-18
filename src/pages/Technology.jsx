@@ -283,7 +283,12 @@ const Technology = () => {
               <div className={`mb-8 p-5 rounded-2xl w-fit transition-all duration-500 text-4xl group-hover:scale-110 ${category.bgClass}`}>
                 {category.icon}
               </div>
-              <h3 className="text-2xl font-bold text-black mb-6">{category.name}</h3>
+              <h3
+                className="text-2xl font-bold text-black mb-6"
+                style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
+              >
+                {category.name}
+              </h3>
               <div className="flex flex-col gap-4">
                 {category.technologies.map((tech) => (
                   <div key={tech} className="text-sm font-medium text-black/75 hover:text-primary transition-all cursor-default leading-relaxed">

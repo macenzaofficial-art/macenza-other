@@ -32,176 +32,152 @@ const DashboardKpiMetrics = ({ jobs = [], applications = [], onSelectTab }) => {
       value: activeJobs,
       subValue: `${totalJobs} total (${totalOpenings} openings)`,
       badge: `${totalOpenings} Openings`,
-      badgeColor: 'bg-sky-500/15 text-sky-800 border-sky-300/40',
+      featured: true,
       icon: Briefcase,
-      iconGrad: 'from-blue-600 to-sky-400 shadow-blue-500/30',
-      glowBorder: 'border-sky-300/50 shadow-[0_12px_32px_-6px_rgba(56,189,248,0.22)]',
-      bgTint: 'from-sky-100/25 via-white/20 to-white/10',
-      ambientGlow: 'bg-sky-400/20',
-      watermarkType: 'bars',
       tab: 'Jobs'
     },
     {
       id: 'applications',
       title: 'Total Applications',
       value: totalApps,
-      subValue: `${candidateToJobRatio} avg candidates / role`,
+      subValue: `${candidateToJobRatio} avg / role`,
       badge: '+18% this month',
-      badgeColor: 'bg-purple-500/15 text-purple-800 border-purple-300/40',
+      badgeColor: 'bg-[#eaf3ee] text-[#156b43] border-[#cfe4d8]',
       icon: Users,
-      iconGrad: 'from-purple-600 to-indigo-500 shadow-purple-500/30',
-      glowBorder: 'border-purple-300/50 shadow-[0_12px_32px_-6px_rgba(168,85,247,0.22)]',
-      bgTint: 'from-purple-100/25 via-white/20 to-white/10',
-      ambientGlow: 'bg-purple-400/20',
-      watermarkType: 'users',
       tab: 'Applications'
     },
     {
       id: 'pending',
       title: 'Action Needed',
       value: newApps,
-      subValue: 'Awaiting initial profile review',
+      subValue: 'Awaiting profile review',
       badge: newApps > 0 ? 'Pending review' : 'All clear',
-      badgeColor: newApps > 0 ? 'bg-amber-500/15 text-amber-900 border-amber-300/40' : 'bg-emerald-500/15 text-emerald-900 border-emerald-300/40',
+      badgeColor: newApps > 0
+        ? 'bg-[#fef6e6] text-[#b4690e] border-[#f8e2b8]'
+        : 'bg-[#eaf3ee] text-[#156b43] border-[#cfe4d8]',
       icon: FileText,
-      iconGrad: 'from-amber-500 to-orange-400 shadow-amber-500/30',
-      glowBorder: 'border-amber-300/50 shadow-[0_12px_32px_-6px_rgba(251,146,60,0.25)]',
-      bgTint: 'from-amber-100/25 via-white/20 to-white/10',
-      ambientGlow: 'bg-amber-400/20',
-      watermarkType: 'file',
       tab: 'Applications'
     },
     {
       id: 'shortlisted',
       title: 'Shortlisted',
       value: shortlistedApps,
-      subValue: `${shortlistRate}% qualification rate`,
+      subValue: `${shortlistRate}% qualification`,
       badge: `${shortlistRate}% rate`,
-      badgeColor: 'bg-emerald-500/15 text-emerald-900 border-emerald-300/40',
+      badgeColor: 'bg-[#eaf3ee] text-[#156b43] border-[#cfe4d8]',
       icon: UserCheck,
-      iconGrad: 'from-emerald-500 to-teal-400 shadow-emerald-500/30',
-      glowBorder: 'border-emerald-300/50 shadow-[0_12px_32px_-6px_rgba(52,211,153,0.25)]',
-      bgTint: 'from-emerald-100/25 via-white/20 to-white/10',
-      ambientGlow: 'bg-emerald-400/20',
-      watermarkType: 'userCheck',
       tab: 'Applications'
     },
     {
       id: 'interviews',
       title: 'Interviews',
       value: scheduledApps,
-      subValue: 'Active screening & rounds',
+      subValue: 'Active screening',
       badge: 'Calendar active',
-      badgeColor: 'bg-violet-500/15 text-violet-800 border-violet-300/40',
+      badgeColor: 'bg-[#f1f5f3] text-[#355444] border-[#dce4df]',
       icon: Clock,
-      iconGrad: 'from-violet-600 to-purple-400 shadow-violet-500/30',
-      glowBorder: 'border-violet-300/50 shadow-[0_12px_32px_-6px_rgba(139,92,246,0.22)]',
-      bgTint: 'from-violet-100/25 via-white/20 to-white/10',
-      ambientGlow: 'bg-violet-400/20',
-      watermarkType: 'clock',
       tab: 'Applications'
     },
     {
       id: 'placed',
       title: 'Selected / Hired',
       value: selectedApps,
-      subValue: `${rejectedApps} candidates closed`,
+      subValue: `${rejectedApps} closed`,
       badge: `${hireRate}% conversion`,
-      badgeColor: 'bg-teal-500/15 text-teal-900 border-teal-300/40',
+      badgeColor: 'bg-[#eaf3ee] text-[#156b43] border-[#cfe4d8]',
       icon: CheckCircle2,
-      iconGrad: 'from-teal-500 to-cyan-400 shadow-teal-500/30',
-      glowBorder: 'border-teal-300/50 shadow-[0_12px_32px_-6px_rgba(45,212,191,0.25)]',
-      bgTint: 'from-teal-100/25 via-white/20 to-white/10',
-      ambientGlow: 'bg-teal-400/20',
-      watermarkType: 'check',
       tab: 'Applications'
     }
   ];
 
-  const renderWatermark = (type) => {
-    switch (type) {
-      case 'bars':
-        return (
-          <div className="flex items-end gap-1 opacity-25 text-sky-500">
-            <div className="w-1.5 h-3.5 bg-current rounded-full" />
-            <div className="w-1.5 h-6.5 bg-current rounded-full" />
-            <div className="w-1.5 h-9 bg-current rounded-full" />
-          </div>
-        );
-      case 'users':
-        return <Users className="w-14 h-14 text-purple-600/20 stroke-[1.5]" />;
-      case 'file':
-        return <FileText className="w-14 h-14 text-amber-600/20 stroke-[1.5]" />;
-      case 'userCheck':
-        return <UserCheck className="w-14 h-14 text-emerald-600/20 stroke-[1.5]" />;
-      case 'clock':
-        return <Clock className="w-14 h-14 text-violet-600/20 stroke-[1.5]" />;
-      case 'check':
-        return <CheckCircle2 className="w-14 h-14 text-teal-600/20 stroke-[1.5]" />;
-      default:
-        return null;
-    }
-  };
-
   return (
     <div className="w-full">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
+          const isFeatured = Boolean(kpi.featured);
+
           return (
             <div
               key={kpi.id}
               onClick={() => onSelectTab && onSelectTab(kpi.tab)}
-              className="group relative cursor-pointer select-none"
+              className={`group relative cursor-pointer select-none rounded-[20px] p-4 sm:p-5 flex flex-col justify-between min-h-[156px] transition-all duration-200 hover:-translate-y-0.5 ${
+                isFeatured
+                  ? 'admin-fernly-featured'
+                  : 'bg-white border border-[#e6eae7] shadow-[0_1px_3px_rgba(16,24,40,0.04)] hover:shadow-[0_10px_24px_-8px_rgba(20,69,47,0.12)] hover:border-[#cdd8d1]'
+              }`}
             >
-              {/* Outer Ambient Glow Effect */}
-              <div
-                className={`absolute -inset-1 rounded-3xl opacity-35 blur-lg pointer-events-none transition-opacity duration-300 group-hover:opacity-65 ${kpi.ambientGlow}`}
-              />
+              {/* Subtle decorative curve on featured card */}
+              {isFeatured && (
+                <div
+                  className="pointer-events-none absolute -right-8 -bottom-8 w-32 h-32 rounded-full border border-white/10"
+                  aria-hidden="true"
+                />
+              )}
 
-              {/* Single-Cut Corner Card Body with Guaranteed Transparency & Blur */}
-              <div
-                className={`admin-cut-card relative overflow-hidden bg-gradient-to-b ${kpi.bgTint} backdrop-blur-2xl border border-white/60 ${kpi.glowBorder} p-3.5 sm:p-4 flex flex-col justify-between h-full min-h-[155px]`}
-              >
-                {/* Diagonal cut corner glowing line */}
-                <div className="absolute top-0 right-0 w-[34px] h-[34px] pointer-events-none overflow-hidden z-20">
-                  <div className="absolute top-[16px] -right-[8px] w-[48px] h-[1.5px] bg-white/80 rotate-45 shadow-[0_0_8px_rgba(255,255,255,0.7)]" />
-                </div>
-
-                {/* Subtle Watermark in Lower Right */}
-                <div className="absolute bottom-1 right-2 pointer-events-none z-0">
-                  {renderWatermark(kpi.watermarkType)}
-                </div>
-
-                {/* Card Top: Icon & Badge */}
-                <div className="relative z-10 flex items-center justify-between gap-2 mb-2 sm:mb-3">
+              {/* Card Top: Title & Circular Arrow Button */}
+              <div className="relative z-10 flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 bg-gradient-to-br ${kpi.iconGrad} shadow-md`}
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${
+                      isFeatured
+                        ? 'bg-white/15 text-white border border-white/20'
+                        : 'bg-[#f2f6f3] text-[#14452f] border border-[#e3ebe6]'
+                    }`}
                   >
-                    <Icon className="w-4 h-4 text-white" />
+                    <Icon className="w-4 h-4" />
                   </div>
+                  <h4
+                    className={`text-xs font-semibold tracking-tight truncate ${
+                      isFeatured ? 'text-white/90' : 'text-[#39453f]'
+                    }`}
+                  >
+                    {kpi.title}
+                  </h4>
+                </div>
+
+                <span
+                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                    isFeatured
+                      ? 'bg-white text-[#14452f] shadow-xs group-hover:scale-105'
+                      : 'bg-white border border-[#dce2de] text-[#111815] group-hover:bg-[#14452f] group-hover:text-white group-hover:border-[#14452f]'
+                  }`}
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              {/* Card Middle: Big Value */}
+              <div className="relative z-10 my-2.5">
+                <span
+                  className={`text-3xl sm:text-[34px] font-bold tracking-tight leading-none ${
+                    isFeatured ? 'text-white' : 'text-[#111815]'
+                  }`}
+                >
+                  {kpi.value}
+                </span>
+              </div>
+
+              {/* Card Bottom: Trend Pill & Subtext */}
+              <div className="relative z-10 flex flex-col gap-1.5">
+                <div className="flex items-center gap-1.5">
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full border backdrop-blur-md shadow-xs truncate max-w-[95px] sm:max-w-[110px] ${kpi.badgeColor}`}
+                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border truncate max-w-full ${
+                      isFeatured
+                        ? 'bg-white/15 text-emerald-100 border-white/20'
+                        : kpi.badgeColor
+                    }`}
                   >
                     {kpi.badge}
                   </span>
                 </div>
-
-                {/* Card Bottom: Big Number, Title, Subtitle */}
-                <div className="relative z-10">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors">
-                      {kpi.value}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <h4 className="text-xs font-bold text-slate-700 mt-0.5 tracking-wide truncate">
-                    {kpi.title}
-                  </h4>
-                  <p className="text-[11px] font-medium text-slate-400 mt-0.5 truncate">
-                    {kpi.subValue}
-                  </p>
-                </div>
+                <p
+                  className={`text-[11px] font-medium truncate ${
+                    isFeatured ? 'text-white/75' : 'text-[#64706a]'
+                  }`}
+                >
+                  {kpi.subValue}
+                </p>
               </div>
             </div>
           );

@@ -35,6 +35,8 @@ const teamMembers = [
   { name: "Daksh Singh", role: "Android Developer", image: "/Team/Daksh Singh.webp" },
   { name: "Aachal Kumari", role: "Fullstack Developer", image: "/Team/Aachal Kumari.webp" },
   { name: "Akshata Baloj", role: "Fullstack Developer", image: "/Team/Akshata Baloj Fullstack Developer.webp" },
+  { name: "Samiksha Yadav", role: "Full Stack Developer", image: "/Team/Samiksha Yadav Full Stack Developer.webp" },
+  { name: "Kusum Saini", role: "Business Development Manager", image: "/Team/Kusum Saini Business Development Manager.webp" },
   { name: "Kapil Sharma", role: "Backend Developer", image: "/Team/A Kapil Sharma Backend Developer.webp" },
   { name: "Naman", role: "Business Development", image: "/Team/A Naman Business Developmenet.webp" },
   { name: "Preet Meena", role: "Marketing", image: "/Team/A Preet Meena Markating.webp" },
@@ -251,7 +253,7 @@ const About = () => {
             <img
               src="/Team/who-we-are.webp"
               alt="Macenza Team"
-              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100"
+              className="w-full h-full object-cover transition-all duration-1000 scale-110 group-hover:scale-100"
             />
           </div>
         </div>

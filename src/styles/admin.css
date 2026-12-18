@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Isolated Admin Panel Design System (Fernly-inspired Forest Green & Light UI)
+   Scoped strictly to .admin-panel-root so public pages are 100% unaffected.
+   ========================================================================== */
+
+.admin-panel-root {
+  --admin-bg: #f6f7f6;
+  --admin-surface: #ffffff;
+  --admin-surface-muted: #f9faf9;
+  --admin-border: #e6eae7;
+  --admin-border-strong: #d5ddd8;
+  --admin-text: #111815;
+  --admin-text-muted: #64706a;
+  --admin-text-subtle: #8a9690;
+  --admin-primary: #14452f;
+  --admin-primary-hover: #0f3624;
+  --admin-primary-soft: #eaf3ee;
+  --admin-emerald: #1f6e4a;
+  --admin-mint: #6ab08d;
+  background-color: var(--admin-bg) !important;
+  background-image: none !important;
+  color: var(--admin-text) !important;
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.admin-panel-root *,
+.admin-panel-root input,
+.admin-panel-root button,
+.admin-panel-root select,
+.admin-panel-root textarea {
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.admin-panel-root h1,
+.admin-panel-root h2,
+.admin-panel-root h3,
+.admin-panel-root h4,
+.admin-panel-root h5,
+.admin-panel-root h6 {
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+/* Override legacy glassmorphism classes inside Admin Panel ONLY */
+.admin-panel-root .admin-cut-card {
+  border-radius: 20px !important;
+  clip-path: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.admin-panel-root .admin-glass-card,
+.admin-panel-root .admin-glass-inner,
+.admin-panel-root .glass-effect-subcard {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #e6eae7 !important;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04) !important;
+}
+
+.admin-panel-root .glass-effect-panel {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: 1px solid #e6eae7 !important;
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.04) !important;
+}
+
+.admin-panel-root .glass-effect-pill {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid #dfe5e1 !important;
+  box-shadow: 0 10px 30px -6px rgba(20, 69, 47, 0.16), 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Clean crisp surfaces for legacy translucent white containers inside Admin tabs */
+.admin-panel-root .bg-white\/60,
+.admin-panel-root .bg-white\/70,
+.admin-panel-root .bg-white\/80,
+.admin-panel-root .bg-white\/40,
+.admin-panel-root .bg-white\/30,
+.admin-panel-root .bg-white\/25 {
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: #e6eae7 !important;
+}
+
+/* Unify legacy sky/blue borders & accents inside Admin tabs to clean sage-neutral & forest green */
+.admin-panel-root .border-white\/60,
+.admin-panel-root .border-white\/50,
+.admin-panel-root .border-white\/40 {
+  border-color: #e6eae7 !important;
+}
+
+/* Clean, accessible inputs & selects inside Admin Panel */
+.admin-panel-root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-panel-root select,
+.admin-panel-root textarea {
+  background-color: #f9faf9;
+  border-color: #dce2de;
+  color: #111815;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-panel-root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.admin-panel-root select:focus,
+.admin-panel-root textarea:focus {
+  background-color: #ffffff;
+  border-color: #14452f !important;
+  box-shadow: 0 0 0 3px rgba(20, 69, 47, 0.1) !important;
+  outline: none;
+}
+
+/* Featured Dark Forest Green Card pattern */
+.admin-fernly-featured {
+  background: linear-gradient(145deg, #14452f 0%, #19553a 55%, #1e6646 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #14452f !important;
+  box-shadow: 0 12px 28px -8px rgba(20, 69, 47, 0.35) !important;
+}
+
+/* Subtle custom scrollbar scoped to Admin Panel */
+.admin-panel-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-panel-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-panel-root ::-webkit-scrollbar-thumb {
+  background: rgba(20, 69, 47, 0.18);
+  border-radius: 9999px;
+}
+
+.admin-panel-root ::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 69, 47, 0.35);
+}
+
+/* Unify primary action buttons & accents across all Admin sub-tabs */
+.admin-panel-root .bg-primary,
+.admin-panel-root .bg-blue-600 {
+  background-color: #14452f !important;
+}
+
+.admin-panel-root .hover\:bg-primary-dark:hover,
+.admin-panel-root .hover\:bg-blue-700:hover,
+.admin-panel-root .hover\:bg-blue-500:hover {
+  background-color: #0f3624 !important;
+}
+
+.admin-panel-root .text-primary,
+.admin-panel-root .text-blue-600,
+.admin-panel-root .text-blue-700 {
+  color: #14452f !important;
+}
+
+.admin-panel-root .bg-blue-50,
+.admin-panel-root .bg-sky-50 {
+  background-color: #eaf3ee !important;
+}
+
+.admin-panel-root .border-blue-200,
+.admin-panel-root .border-sky-200 {
+  border-color: #cfe4d8 !important;
+}
+

@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, Cpu, Code, Globe, Smartphone, Zap, Cloud, ArrowRight } from 'lucide-react';
 import HeroSequence from '../components/HeroSequence';
 import HeroOverlay from '../components/HeroOverlay';
+import MobileHero from '../components/MobileHero';
 import Section from '../components/Section';
 import Footer from '../components/Footer';
 import LogoLoop from '../components/LogoLoop';
@@ -38,6 +39,22 @@ const portfolioProjects = [
     image: "/portfolio/hrms_saas.webp",
     buttonText: "View Project",
     url: "https://www.hrenso.com/"
+  },
+  {
+    name: "BILLENZA.COM",
+    category: "GST Billing & Tax Compliance SaaS",
+    desc: "Billenza is a cloud-hosted SaaS platform for Indian GST billing, inventory management, and statutory tax compliance. Built for SMEs, chartered accountants, and exporters, it supports GST & multi-currency invoicing, e-Way bills, and one-click GSTR-1, GSTR-2B, and GSTR-3B reconciliation.",
+    image: "/portfolio/billenza_saas.jpg",
+    buttonText: "View Project",
+    url: "https://www.billenza.com"
+  },
+  {
+    name: "EATARIA.COM",
+    category: "Restaurant Management & Hospitality SaaS",
+    desc: "Eataria is an all-in-one restaurant management and hospitality platform that streamlines live dine-in ordering, digital QR menus, kitchen display systems, table reservations, guest loyalty programs, billing, and staff workflows from a single unified system.",
+    image: "/portfolio/eataria_saas.jpg",
+    buttonText: "View Project",
+    url: "https://www.eataria.com"
   }
 ];
 
@@ -254,6 +271,17 @@ const Marquee = ({ items }) => {
 
 const Home = React.memo(() => {
   const navigate = useNavigate();
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    const handleChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   const handleLoadingComplete = () => {
     ScrollTrigger.refresh();
@@ -309,11 +337,15 @@ const Home = React.memo(() => {
         schema={homeSchema}
       />
       <div id="hero-trigger" className="relative">
-        <HeroSequence onLoadingComplete={handleLoadingComplete}>
-          <div className="hero-overlay-container absolute inset-0 z-30">
-            <HeroOverlay />
-          </div>
-        </HeroSequence>
+        {isMobile ? (
+          <MobileHero />
+        ) : (
+          <HeroSequence onLoadingComplete={handleLoadingComplete}>
+            <div className="hero-overlay-container absolute inset-0 z-30">
+              <HeroOverlay />
+            </div>
+          </HeroSequence>
+        )}
       </div>
 
       {/* Technology & Partners Logo Carousel */}
@@ -412,7 +444,7 @@ const Home = React.memo(() => {
               height={800}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100"
+              className="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100"
             />
           </div>
         </div>

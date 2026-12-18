@@ -40,30 +40,30 @@ import {
 } from 'lucide-react';
 
 const STATUS_COLORS = {
-  Applied: '#38bdf8', // Sky 400
-  Shortlisted: '#10b981', // Emerald 500
-  'Interview Scheduled': '#a855f7', // Purple 500
-  Selected: '#06b6d4', // Cyan 500
-  Rejected: '#f43f5e' // Rose 500
+  Applied: '#489b73', // sage green
+  Shortlisted: '#1f6e4a', // emerald forest
+  'Interview Scheduled': '#14452f', // deep forest
+  Selected: '#86c3a5', // soft mint
+  Rejected: '#cbd5d0' // muted sage
 };
 
-// Futuristic Dark Glowing Tooltip for Recharts
+// Clean Dark Tooltip for Recharts
 const FuturisticTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-950/90 backdrop-blur-xl border border-cyan-500/30 p-3.5 rounded-2xl shadow-[0_0_25px_rgba(6,182,212,0.25)] text-xs text-slate-100 min-w-[180px]">
-        <div className="flex items-center gap-2 mb-2 pb-1.5 border-b border-slate-800/80">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-          <span className="font-mono font-bold text-cyan-300 text-[11px] tracking-wider uppercase">{label || 'Metric'}</span>
+      <div className="bg-[#111815] border border-white/10 p-3.5 rounded-2xl shadow-xl text-xs text-white min-w-[180px]">
+        <div className="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/15">
+          <span className="w-2 h-2 rounded-full bg-[#489b73]"></span>
+          <span className="font-bold text-emerald-200 text-[11px] tracking-wider uppercase">{label || 'Metric'}</span>
         </div>
         <div className="space-y-1.5">
           {payload.map((entry, idx) => (
             <div key={`tooltip-${idx}`} className="flex justify-between items-center gap-4">
-              <span className="text-slate-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: entry.color || entry.fill || '#38bdf8' }} />
+              <span className="text-white/75 flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: entry.color || entry.fill || '#489b73' }} />
                 {entry.name || 'Value'}:
               </span>
-              <span className="font-mono font-extrabold text-white text-sm">
+              <span className="font-bold text-white text-sm">
                 {entry.value}
               </span>
             </div>
@@ -174,39 +174,38 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
   }, [jobs, applications]);
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8 max-w-[1600px] mx-auto w-full pb-14 text-slate-100">
-      {/* Top Futuristic Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 border border-indigo-500/30 shadow-2xl p-6 sm:p-8">
-        {/* Neon decorative glow orbs */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="flex flex-col gap-6 sm:gap-7 max-w-[1600px] mx-auto w-full pb-14 text-[#111815]">
+      {/* Top Header Banner (Deep Forest Green Featured Card) */}
+      <div className="relative overflow-hidden rounded-[22px] admin-fernly-featured p-6 sm:p-8">
+        <div className="pointer-events-none absolute -right-12 -top-12 w-64 h-64 rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute right-24 -bottom-20 w-48 h-48 rounded-full border border-white/10" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex flex-col gap-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-semibold w-fit tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-spin" style={{ animationDuration: '8s' }} />
-              QUANTUM RECRUITMENT INTELLIGENCE &bull; v2.6 ACTIVE
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-emerald-100 text-xs font-semibold w-fit tracking-wide">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+              RECRUITMENT INTELLIGENCE &bull; LIVE TELEMETRY
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-cyan-300">
-              Talent Analytics & Neural Pipeline
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Talent Analytics & Pipeline Overview
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium max-w-2xl">
-              Autonomous candidate inflow modeling, predictive talent velocity, and departmental demand telemetry.
+            <p className="text-xs sm:text-sm text-white/75 font-medium max-w-2xl">
+              Candidate inflow modeling, conversion velocity, and departmental demand telemetry.
             </p>
           </div>
 
           {/* Real-time Status Badge & Controls */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Pipeline Health Score Widget */}
-            <div className="bg-slate-900/80 border border-slate-700/60 rounded-2xl px-4 py-3 flex items-center gap-3.5 backdrop-blur-md shadow-inner">
+            <div className="bg-white/12 border border-white/20 rounded-2xl px-4 py-3 flex items-center gap-3.5 backdrop-blur-md">
               <div className="relative w-11 h-11 flex items-center justify-center">
                 <svg className="w-11 h-11 transform -rotate-90">
-                  <circle cx="22" cy="22" r="18" stroke="#1e293b" strokeWidth="4" fill="transparent" />
+                  <circle cx="22" cy="22" r="18" stroke="rgba(255,255,255,0.2)" strokeWidth="4" fill="transparent" />
                   <circle
                     cx="22"
                     cy="22"
                     r="18"
-                    stroke="#06b6d4"
+                    stroke="#86c3a5"
                     strokeWidth="4"
                     fill="transparent"
                     strokeDasharray="113.1"
@@ -215,26 +214,26 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
                     className="transition-all duration-1000"
                   />
                 </svg>
-                <span className="absolute font-mono font-bold text-cyan-300 text-xs">{pipelineHealthScore}%</span>
+                <span className="absolute font-bold text-white text-xs">{pipelineHealthScore}%</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Pipeline Index</span>
+                <span className="text-[10px] uppercase tracking-wider text-white/70 font-semibold">Pipeline Index</span>
                 <span className="text-xs font-bold text-white flex items-center gap-1">
-                  Optimal Condition <Zap className="w-3 h-3 text-amber-400 fill-amber-400" />
+                  Optimal Condition <Zap className="w-3 h-3 text-emerald-300 fill-emerald-300" />
                 </span>
               </div>
             </div>
 
             {/* Time horizon pill switchers */}
-            <div className="bg-slate-900/80 border border-slate-700/60 p-1 rounded-2xl flex items-center gap-1 text-xs font-mono font-semibold">
+            <div className="bg-white/12 border border-white/20 p-1 rounded-full flex items-center gap-1 text-xs font-semibold">
               {['7D', '30D', '90D'].map(horizon => (
                 <button
                   key={horizon}
                   onClick={() => setTimeHorizon(horizon)}
-                  className={`px-3 py-2 rounded-xl transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
                     timeHorizon === horizon
-                      ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-cyan-500/20 font-bold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-white text-[#14452f] shadow-sm font-bold'
+                      : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {horizon}
@@ -245,133 +244,121 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
         </div>
       </div>
 
-      {/* Futuristic 4-Metric Command Cards */}
+      {/* 4-Metric Command Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {/* Card 1: Talent Velocity */}
-        <div className="relative overflow-hidden rounded-3xl bg-slate-900/90 border border-slate-800 p-5 shadow-xl hover:border-cyan-500/50 transition-all group backdrop-blur-md">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-            <Activity className="w-20 h-20 text-cyan-400" />
-          </div>
+        <div className="relative overflow-hidden rounded-[20px] bg-white border border-[#e6eae7] p-5 shadow-[0_1px_3px_rgba(16,24,40,0.04)] hover:border-[#cdd8d1] transition-all group">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+            <div className="w-10 h-10 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
               <TrendingUp className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
+            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#e8f5ee] border border-[#c7e6d5] text-[#156b43] font-bold">
               +24.8% MOM
             </span>
           </div>
-          <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Application Velocity</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64706a]">Application Velocity</p>
           <div className="flex items-baseline gap-2 mt-1">
-            <h3 className="text-3xl font-black font-mono text-white tracking-tight">{totalApps}</h3>
-            <span className="text-xs text-slate-400 font-medium">candidates</span>
+            <h3 className="text-3xl font-bold text-[#111815] tracking-tight">{totalApps}</h3>
+            <span className="text-xs text-[#64706a] font-medium">candidates</span>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+          <div className="mt-3 pt-3 border-t border-[#eef1ef] flex justify-between items-center text-[11px] text-[#64706a]">
             <span>Avg Intake:</span>
-            <span className="font-mono text-cyan-300 font-bold">{(totalApps / (totalJobs || 1)).toFixed(1)} / role</span>
+            <span className="text-[#14452f] font-bold">{(totalApps / (totalJobs || 1)).toFixed(1)} / role</span>
           </div>
         </div>
 
-        {/* Card 2: Neural Screening Throughput */}
-        <div className="relative overflow-hidden rounded-3xl bg-slate-900/90 border border-slate-800 p-5 shadow-xl hover:border-purple-500/50 transition-all group backdrop-blur-md">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-            <Cpu className="w-20 h-20 text-purple-400" />
-          </div>
+        {/* Card 2: Screening Conversion */}
+        <div className="relative overflow-hidden rounded-[20px] bg-white border border-[#e6eae7] p-5 shadow-[0_1px_3px_rgba(16,24,40,0.04)] hover:border-[#cdd8d1] transition-all group">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+            <div className="w-10 h-10 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-bold">
+            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#e8f5ee] border border-[#c7e6d5] text-[#156b43] font-bold">
               {shortlisted} Qualified
             </span>
           </div>
-          <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Screening Conversion</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64706a]">Screening Conversion</p>
           <div className="flex items-baseline gap-2 mt-1">
-            <h3 className="text-3xl font-black font-mono text-white tracking-tight">
+            <h3 className="text-3xl font-bold text-[#111815] tracking-tight">
               {totalApps > 0 ? Math.round((shortlisted / totalApps) * 100) : 0}%
             </h3>
-            <span className="text-xs text-slate-400 font-medium">qualification rate</span>
+            <span className="text-xs text-[#64706a] font-medium">qualification rate</span>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+          <div className="mt-3 pt-3 border-t border-[#eef1ef] flex justify-between items-center text-[11px] text-[#64706a]">
             <span>Interviews active:</span>
-            <span className="font-mono text-purple-300 font-bold">{interviews} candidates</span>
+            <span className="text-[#14452f] font-bold">{interviews} candidates</span>
           </div>
         </div>
 
         {/* Card 3: Position Demand Saturation */}
-        <div className="relative overflow-hidden rounded-3xl bg-slate-900/90 border border-slate-800 p-5 shadow-xl hover:border-blue-500/50 transition-all group backdrop-blur-md">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-            <Briefcase className="w-20 h-20 text-blue-400" />
-          </div>
+        <div className="relative overflow-hidden rounded-[20px] bg-white border border-[#e6eae7] p-5 shadow-[0_1px_3px_rgba(16,24,40,0.04)] hover:border-[#cdd8d1] transition-all group">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+            <div className="w-10 h-10 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
               <Target className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 font-bold">
+            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#f1f5f3] border border-[#dce4df] text-[#39453f] font-bold">
               {totalOpenings} Openings
             </span>
           </div>
-          <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Active Roles Saturation</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64706a]">Active Roles Saturation</p>
           <div className="flex items-baseline gap-2 mt-1">
-            <h3 className="text-3xl font-black font-mono text-white tracking-tight">{activeJobs}</h3>
-            <span className="text-xs text-slate-400 font-medium">active postings</span>
+            <h3 className="text-3xl font-bold text-[#111815] tracking-tight">{activeJobs}</h3>
+            <span className="text-xs text-[#64706a] font-medium">active postings</span>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+          <div className="mt-3 pt-3 border-t border-[#eef1ef] flex justify-between items-center text-[11px] text-[#64706a]">
             <span>Total posts:</span>
-            <span className="font-mono text-blue-300 font-bold">{totalJobs} listed</span>
+            <span className="text-[#14452f] font-bold">{totalJobs} listed</span>
           </div>
         </div>
 
         {/* Card 4: Hiring Velocity & Conversion */}
-        <div className="relative overflow-hidden rounded-3xl bg-slate-900/90 border border-slate-800 p-5 shadow-xl hover:border-emerald-500/50 transition-all group backdrop-blur-md">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-            <Flame className="w-20 h-20 text-emerald-400" />
-          </div>
+        <div className="relative overflow-hidden rounded-[20px] bg-white border border-[#e6eae7] p-5 shadow-[0_1px_3px_rgba(16,24,40,0.04)] hover:border-[#cdd8d1] transition-all group">
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <div className="w-10 h-10 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
               <Zap className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
+            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#e8f5ee] border border-[#c7e6d5] text-[#156b43] font-bold">
               {hires} Offers Accepted
             </span>
           </div>
-          <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Talent Acquisition Rate</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64706a]">Talent Acquisition Rate</p>
           <div className="flex items-baseline gap-2 mt-1">
-            <h3 className="text-3xl font-black font-mono text-white tracking-tight">
+            <h3 className="text-3xl font-bold text-[#111815] tracking-tight">
               {totalApps > 0 ? ((hires / totalApps) * 100).toFixed(1) : 0}%
             </h3>
-            <span className="text-xs text-slate-400 font-medium">final conversion</span>
+            <span className="text-xs text-[#64706a] font-medium">final conversion</span>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+          <div className="mt-3 pt-3 border-t border-[#eef1ef] flex justify-between items-center text-[11px] text-[#64706a]">
             <span>Pending intake:</span>
-            <span className="font-mono text-amber-300 font-bold">{pending} candidates</span>
+            <span className="text-[#b4690e] font-bold">{pending} candidates</span>
           </div>
         </div>
       </div>
 
       {/* Middle Grid: Dynamic Area Flow & Interactive Radar Funnel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
         {/* Area Wave Velocity Forecast (8 cols on lg) */}
-        <div className="lg:col-span-8 rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 shadow-xl backdrop-blur-md flex flex-col justify-between">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-800">
+        <div className="lg:col-span-8 rounded-[22px] bg-white border border-[#e6eae7] p-5 sm:p-7 shadow-[0_1px_3px_rgba(16,24,40,0.04)] flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#eef1ef]">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <div className="w-9 h-9 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
                 <Activity className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-2">
-                  Quantum Inflow Waveform
-                  <span className="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                <h3 className="text-base sm:text-lg font-bold text-[#111815] tracking-tight flex items-center gap-2">
+                  Candidate Inflow Waveform
+                  <span className="inline-block w-2 h-2 rounded-full bg-[#1f6e4a]" />
                 </h3>
-                <p className="text-xs text-slate-400 font-medium">Telemetry mapping of incoming talent velocity vs. quality filter</p>
+                <p className="text-xs text-[#64706a] font-medium">Incoming talent velocity vs. qualified screening</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-mono">
-              <div className="flex items-center gap-1.5 text-cyan-400">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" /> Inflow Rate
+            <div className="flex items-center gap-4 text-xs font-semibold">
+              <div className="flex items-center gap-1.5 text-[#14452f]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#14452f]" /> Inflow Rate
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-400">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" /> Qualified Pass
+              <div className="flex items-center gap-1.5 text-[#489b73]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#489b73]" /> Qualified Pass
               </div>
             </div>
           </div>
@@ -382,43 +369,43 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
               <AreaChart data={velocityData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="neonCyan" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#14452f" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#14452f" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="neonEmerald" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#489b73" stopOpacity={0.24} />
+                    <stop offset="95%" stopColor="#489b73" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="2 4" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e6eae7" vertical={false} />
                 <XAxis
                   dataKey="date"
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
-                  tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'monospace' }}
+                  axisLine={false}
+                  tick={{ fill: '#64706a', fontSize: 11 }}
                 />
                 <YAxis
                   allowDecimals={false}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
-                  tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'monospace' }}
+                  axisLine={false}
+                  tick={{ fill: '#8a9690', fontSize: 11 }}
                 />
                 <Tooltip content={<FuturisticTooltip />} />
                 <Area
                   type="monotone"
                   dataKey="inflow"
                   name="Candidate Inflow"
-                  stroke="#06b6d4"
-                  strokeWidth={3}
+                  stroke="#14452f"
+                  strokeWidth={2.5}
                   fill="url(#neonCyan)"
-                  dot={{ r: 3, fill: '#06b6d4', stroke: '#083344', strokeWidth: 2 }}
-                  activeDot={{ r: 6, fill: '#22d3ee', stroke: '#ffffff', strokeWidth: 2 }}
+                  dot={{ r: 3, fill: '#ffffff', stroke: '#14452f', strokeWidth: 2 }}
+                  activeDot={{ r: 6, fill: '#14452f', stroke: '#ffffff', strokeWidth: 2 }}
                 />
                 <Area
                   type="monotone"
                   dataKey="qualified"
                   name="Qualified Screen"
-                  stroke="#10b981"
+                  stroke="#489b73"
                   strokeWidth={2}
                   fill="url(#neonEmerald)"
                   strokeDasharray="4 2"
@@ -429,34 +416,34 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
           </div>
 
           {/* Sub Telemetry Bar */}
-          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-center font-mono">
-            <div className="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
-              <span className="text-[10px] uppercase text-slate-500">Peak Velocity</span>
-              <p className="text-sm sm:text-base font-extrabold text-cyan-300">
+          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#eef1ef] text-center">
+            <div className="bg-[#f9faf9] rounded-2xl p-2.5 border border-[#e6eae7]">
+              <span className="text-[10px] uppercase font-semibold text-[#64706a]">Peak Velocity</span>
+              <p className="text-sm sm:text-base font-bold text-[#14452f]">
                 {Math.max(...velocityData.map(v => v.inflow), 10)} / day
               </p>
             </div>
-            <div className="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
-              <span className="text-[10px] uppercase text-slate-500">Throughput Index</span>
-              <p className="text-sm sm:text-base font-extrabold text-emerald-300">94.2% AI Accuracy</p>
+            <div className="bg-[#eaf3ee] rounded-2xl p-2.5 border border-[#cfe4d8]">
+              <span className="text-[10px] uppercase font-semibold text-[#156b43]">Throughput Index</span>
+              <p className="text-sm sm:text-base font-bold text-[#14452f]">94.2% Accuracy</p>
             </div>
-            <div className="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
-              <span className="text-[10px] uppercase text-slate-500">Latency to First Review</span>
-              <p className="text-sm sm:text-base font-extrabold text-purple-300">&lt; 4.8 Hours</p>
+            <div className="bg-[#f9faf9] rounded-2xl p-2.5 border border-[#e6eae7]">
+              <span className="text-[10px] uppercase font-semibold text-[#64706a]">Latency to First Review</span>
+              <p className="text-sm sm:text-base font-bold text-[#111815]">&lt; 4.8 Hours</p>
             </div>
           </div>
         </div>
 
         {/* Radar Competency & Funnel Matrix (4 cols on lg) */}
-        <div className="lg:col-span-4 rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 shadow-xl backdrop-blur-md flex flex-col justify-between">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="lg:col-span-4 rounded-[22px] bg-white border border-[#e6eae7] p-5 sm:p-7 shadow-[0_1px_3px_rgba(16,24,40,0.04)] flex flex-col justify-between">
+          <div className="flex items-center justify-between pb-3 border-b border-[#eef1ef]">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+              <div className="w-8 h-8 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
                 <RadarIcon className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-extrabold text-white tracking-tight">Talent Matrix Radar</h3>
+              <h3 className="text-base font-bold text-[#111815] tracking-tight">Talent Matrix Radar</h3>
             </div>
-            <span className="text-[10px] font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/30">
+            <span className="text-[10px] font-semibold text-[#14452f] bg-[#eaf3ee] px-2.5 py-0.5 rounded-full border border-[#cfe4d8]">
               Multi-Axis
             </span>
           </div>
@@ -464,39 +451,39 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
           <div className="relative w-full h-64 sm:h-72 flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
-                <PolarGrid stroke="#334155" strokeDasharray="3 3" />
-                <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#475569" tick={false} />
-                <Radar name="System Metric" dataKey="score" stroke="#a855f7" fill="#a855f7" fillOpacity={0.4} />
+                <PolarGrid stroke="#dce2de" strokeDasharray="3 3" />
+                <PolarAngleAxis dataKey="subject" tick={{ fill: '#64706a', fontSize: 10 }} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#dce2de" tick={false} />
+                <Radar name="System Metric" dataKey="score" stroke="#14452f" fill="#1f6e4a" fillOpacity={0.28} />
                 <Tooltip content={<FuturisticTooltip />} />
               </RadarChart>
             </ResponsiveContainer>
           </div>
 
-          <div className="p-3 bg-slate-950/70 rounded-2xl border border-slate-800/80 flex items-center justify-between text-xs">
-            <span className="text-slate-400 font-medium">Recruitment Capability:</span>
-            <span className="font-mono text-purple-300 font-bold">Tier-1 Optimal</span>
+          <div className="p-3 bg-[#f9faf9] rounded-2xl border border-[#e6eae7] flex items-center justify-between text-xs">
+            <span className="text-[#64706a] font-medium">Recruitment Capability:</span>
+            <span className="text-[#14452f] font-bold">Tier-1 Optimal</span>
           </div>
         </div>
       </div>
 
-      {/* Bottom Row: Supply vs. Demand Bar Visualizer & Pipeline Stage Hologram */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {/* Bottom Row: Supply vs. Demand Bar Visualizer & Pipeline Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
         {/* Job Supply vs Demand Bar Visualizer (7 cols) */}
-        <div className="lg:col-span-7 rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 shadow-xl backdrop-blur-md flex flex-col justify-between">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-800">
+        <div className="lg:col-span-7 rounded-[22px] bg-white border border-[#e6eae7] p-5 sm:p-7 shadow-[0_1px_3px_rgba(16,24,40,0.04)] flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#eef1ef]">
             <div>
-              <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-blue-400" /> Job Openings vs. Candidate Supply
+              <h3 className="text-base sm:text-lg font-bold text-[#111815] tracking-tight flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-[#14452f]" /> Job Openings vs. Candidate Supply
               </h3>
-              <p className="text-xs text-slate-400">Demand saturation by role posting</p>
+              <p className="text-xs text-[#64706a]">Demand saturation by role posting</p>
             </div>
-            <div className="flex items-center gap-4 text-xs font-mono">
-              <span className="flex items-center gap-1.5 text-cyan-400">
-                <span className="w-2.5 h-2.5 rounded bg-cyan-400" /> Applicants
+            <div className="flex items-center gap-4 text-xs font-semibold">
+              <span className="flex items-center gap-1.5 text-[#14452f]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#14452f]" /> Applicants
               </span>
-              <span className="flex items-center gap-1.5 text-emerald-400">
-                <span className="w-2.5 h-2.5 rounded bg-emerald-400" /> Vacancies
+              <span className="flex items-center gap-1.5 text-[#489b73]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#86c3a5]" /> Vacancies
               </span>
             </div>
           </div>
@@ -504,39 +491,39 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
           <div className="w-full h-64 sm:h-72 pt-3">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={jobSupplyDemand} margin={{ top: 10, right: 10, left: -20, bottom: 25 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e6eae7" vertical={false} />
                 <XAxis
                   dataKey="title"
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
-                  tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }}
+                  axisLine={false}
+                  tick={{ fill: '#64706a', fontSize: 10 }}
                   angle={-15}
                   textAnchor="end"
                 />
                 <YAxis
                   allowDecimals={false}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
-                  tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }}
+                  axisLine={false}
+                  tick={{ fill: '#8a9690', fontSize: 10 }}
                 />
                 <Tooltip content={<FuturisticTooltip />} />
-                <Bar dataKey="applicants" name="Applicants" fill="#06b6d4" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="openings" name="Vacancies" fill="#10b981" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="applicants" name="Applicants" fill="#14452f" radius={[10, 10, 10, 10]} />
+                <Bar dataKey="openings" name="Vacancies" fill="#86c3a5" radius={[10, 10, 10, 10]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Pipeline Stage Donut Matrix (5 cols) */}
-        <div className="lg:col-span-5 rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 shadow-xl backdrop-blur-md flex flex-col justify-between">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="lg:col-span-5 rounded-[22px] bg-white border border-[#e6eae7] p-5 sm:p-7 shadow-[0_1px_3px_rgba(16,24,40,0.04)] flex flex-col justify-between">
+          <div className="flex items-center justify-between pb-4 border-b border-[#eef1ef]">
             <div>
-              <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-2">
-                <Layers className="w-4 h-4 text-cyan-400" /> Pipeline Dispersion
+              <h3 className="text-base sm:text-lg font-bold text-[#111815] tracking-tight flex items-center gap-2">
+                <Layers className="w-4 h-4 text-[#14452f]" /> Pipeline Dispersion
               </h3>
-              <p className="text-xs text-slate-400">Distribution across active recruitment stages</p>
+              <p className="text-xs text-[#64706a]">Distribution across active recruitment stages</p>
             </div>
-            <span className="font-mono text-xs text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/30">
+            <span className="text-xs font-bold text-[#14452f] bg-[#eaf3ee] px-2.5 py-0.5 rounded-full border border-[#cfe4d8]">
               {totalApps} Total
             </span>
           </div>
@@ -549,31 +536,31 @@ const FuturisticAnalytics = ({ jobs = [], applications = [], onNavigateTab }) =>
                   data={stageData}
                   cx="50%"
                   cy="50%"
-                  innerRadius={50}
-                  outerRadius={75}
+                  innerRadius={52}
+                  outerRadius={78}
                   paddingAngle={4}
                   dataKey="value"
                 >
                   {stageData.map((entry, index) => (
-                    <Cell key={`donut-${index}`} fill={entry.color} stroke="#0f172a" strokeWidth={2} />
+                    <Cell key={`donut-${index}`} fill={entry.color} stroke="#ffffff" strokeWidth={2.5} />
                   ))}
                 </Pie>
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="font-mono text-2xl font-black text-white">{totalApps}</span>
-              <span className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">Candidates</span>
+              <span className="text-2xl font-bold text-[#111815]">{totalApps}</span>
+              <span className="text-[10px] font-semibold uppercase text-[#64706a] tracking-wider">Candidates</span>
             </div>
           </div>
 
           {/* Interactive Stage Indicators */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-800 font-mono text-[11px]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3 border-t border-[#eef1ef] text-[11px]">
             {stageData.map((item) => (
-              <div key={item.name} className="flex items-center gap-2 bg-slate-950/60 p-2 rounded-xl border border-slate-800/80">
-                <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: item.color }} />
+              <div key={item.name} className="flex items-center gap-2 bg-[#f9faf9] p-2 rounded-xl border border-[#e6eae7]">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
                 <div className="flex flex-col min-w-0">
-                  <span className="text-slate-400 text-[9px] truncate">{item.name}</span>
-                  <span className="font-bold text-white">{item.value} ({item.percent}%)</span>
+                  <span className="text-[#64706a] text-[9px] truncate">{item.name}</span>
+                  <span className="font-bold text-[#111815]">{item.value} ({item.percent}%)</span>
                 </div>
               </div>
             ))}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import '../styles/admin.css';
 import {
   LayoutDashboard,
   Briefcase,
@@ -55,6 +56,7 @@ import RecentActivityAndActions from '../components/admin/RecentActivityAndActio
 import FuturisticAnalytics from '../components/admin/FuturisticAnalytics';
 import AdminMobileBottomNav from '../components/admin/AdminMobileBottomNav';
 import AdminMobileHeader from '../components/admin/AdminMobileHeader';
+import CertificateManagement from '../components/admin/CertificateManagement';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 
 const TAB_TO_SLUG = {
@@ -63,6 +65,7 @@ const TAB_TO_SLUG = {
   'Applications': 'applications',
   'Resume Manager': 'resume-manager',
   'Employees': 'employees',
+  'Certificates': 'certificates',
   'Finance': 'finance',
   'Events': 'events',
   'Analytics': 'analytics'
@@ -77,6 +80,8 @@ const SLUG_TO_TAB = {
   'resumemanager': 'Resume Manager',
   'employees': 'Employees',
   'employee': 'Employees',
+  'certificates': 'Certificates',
+  'certificate': 'Certificates',
   'finance': 'Finance',
   'events': 'Events',
   'analytics': 'Analytics'
@@ -1918,10 +1923,10 @@ const Admin = () => {
 
   if (authChecking) {
     return (
-      <div className="admin-panel-root min-h-screen bg-white text-black flex items-center justify-center">
+      <div className="admin-panel-root min-h-screen bg-[#f6f7f6] text-[#111815] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-sm font-bold tracking-widest text-black/40 uppercase animate-pulse">Verifying Credentials...</p>
+          <div className="w-10 h-10 border-4 border-[#14452f] border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-sm font-semibold tracking-widest text-[#64706a] uppercase animate-pulse">Verifying Credentials...</p>
         </div>
       </div>
     );
@@ -1929,59 +1934,54 @@ const Admin = () => {
 
   if (!user) {
     return (
-      <div className="admin-panel-root min-h-screen bg-white text-black flex flex-col items-center justify-center relative overflow-hidden px-6">
+      <div className="admin-panel-root min-h-screen bg-[#f6f7f6] text-[#111815] flex flex-col items-center justify-center relative overflow-hidden px-6">
         <SEO title="Admin Portal | Macenza" description="Macenza Admin Portal" canonicalPath="/admin" noindex={true} />
-        {/* Futuristic glowing ambient background */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px] animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px] animate-pulse delay-1000"></div>
-        </div>
 
         {/* Brand Header */}
-        <div className="flex items-center gap-3 mb-10 relative z-10">
-          <img src="/logo.svg" alt="Macenza Logo" className="w-10 h-10 object-contain rounded-2xl shadow-lg shadow-primary/20 bg-white p-1" />
-          <span className="text-2xl font-black tracking-tighter text-black uppercase">MACENZA ADMIN</span>
+        <div className="flex items-center gap-3 mb-8 relative z-10">
+          <img src="/logo.svg" alt="Macenza Logo" className="w-10 h-10 object-contain rounded-2xl shadow-sm border border-[#e6eae7] bg-white p-1" />
+          <span className="text-2xl font-bold tracking-tight text-[#111815] uppercase">MACENZA ADMIN</span>
         </div>
 
         {/* Login Card */}
-        <div className="w-full max-w-md bg-[#EFF6FF]/60 backdrop-blur-xl border border-[#BFDBFE]/60 p-6 sm:p-10 rounded-2xl sm:rounded-[3rem] shadow-2xl relative z-10 hover:border-primary/20 transition-all duration-500 group">
-          <div className="mb-8">
-            <h3 className="text-3xl font-black text-black mb-2 tracking-tight">System Sign In</h3>
-            <p className="text-sm text-black/55 font-medium leading-relaxed">Enter your administrator credentials to securely connect to the recruitment pipelines.</p>
+        <div className="w-full max-w-md bg-white border border-[#e6eae7] p-6 sm:p-10 rounded-[24px] shadow-[0_12px_36px_-12px_rgba(20,69,47,0.12)] relative z-10 transition-all duration-300">
+          <div className="mb-7">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#111815] mb-2 tracking-tight">System Sign In</h3>
+            <p className="text-sm text-[#64706a] font-medium leading-relaxed">Enter your administrator credentials to securely connect to the recruitment pipelines.</p>
           </div>
 
           {loginError && (
-            <div className="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 font-semibold rounded-2xl text-xs flex items-center gap-2.5 animate-shake">
-              <span className="w-2.5 h-2.5 bg-rose-500 rounded-full"></span>
+            <div className="mb-6 p-4 bg-[#feecec] border border-[#fad0d0] text-[#c43b3b] font-semibold rounded-2xl text-xs flex items-center gap-2.5 animate-shake">
+              <span className="w-2.5 h-2.5 bg-[#c43b3b] rounded-full"></span>
               {loginError}
             </div>
           )}
 
-          <form onSubmit={handleSignIn} className="flex flex-col gap-6">
+          <form onSubmit={handleSignIn} className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-black uppercase text-black/60 tracking-wider">Email Address</label>
+              <label className="text-xs font-bold uppercase text-[#39453f] tracking-wider">Email Address</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@macenza.com"
-                className="bg-white border border-[#BFDBFE] p-4 rounded-2xl text-black font-semibold text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all"
+                className="bg-[#f9faf9] border border-[#dce2de] p-3.5 rounded-2xl text-[#111815] font-medium text-sm outline-none focus:border-[#14452f] transition-all"
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-black uppercase text-black/60 tracking-wider">Security Password</label>
+              <label className="text-xs font-bold uppercase text-[#39453f] tracking-wider">Security Password</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="bg-white border border-[#BFDBFE] p-4 rounded-2xl text-black font-semibold text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all"
+                className="bg-[#f9faf9] border border-[#dce2de] p-3.5 rounded-2xl text-[#111815] font-medium text-sm outline-none focus:border-[#14452f] transition-all"
               />
               <div className="flex justify-end mt-1">
-                <button type="button" onClick={handleForgotPassword} className="text-xs font-bold text-primary hover:text-primary-dark transition-colors">
+                <button type="button" onClick={handleForgotPassword} className="text-xs font-semibold text-[#14452f] hover:text-[#1f6e4a] transition-colors cursor-pointer">
                   Forgot Password?
                 </button>
               </div>
@@ -1990,7 +1990,7 @@ const Admin = () => {
             <button
               type="submit"
               disabled={signingIn}
-              className="w-full py-4 mt-2 bg-primary text-white rounded-full font-black text-sm tracking-wider uppercase shadow-xl shadow-primary/20 hover:bg-primary-dark transition-all duration-300 hover:shadow-2xl active:scale-98 disabled:opacity-50 flex items-center justify-center gap-3 group"
+              className="w-full py-3.5 mt-1 bg-[#14452f] text-white rounded-full font-bold text-sm tracking-wide shadow-md shadow-[#14452f]/20 hover:bg-[#0f3624] transition-all duration-200 active:scale-98 disabled:opacity-50 flex items-center justify-center gap-3 cursor-pointer"
             >
               {signingIn ? (
                 <>
@@ -2006,11 +2006,11 @@ const Admin = () => {
           </form>
 
           {/* Database Info Tip */}
-          <div className="mt-8 pt-6 border-t border-[#BFDBFE]/60 flex items-center gap-3">
-            <div className="p-2 bg-[#DBEAFE] rounded-xl text-primary">
+          <div className="mt-7 pt-5 border-t border-[#eef1ef] flex items-center gap-3">
+            <div className="p-2 bg-[#eaf3ee] rounded-xl text-[#14452f]">
               🔒
             </div>
-            <p className="text-[10px] font-bold text-black/40 leading-normal uppercase">
+            <p className="text-[11px] font-semibold text-[#64706a] leading-normal uppercase">
               Secure authentication via Macenza database firewall.
             </p>
           </div>
@@ -2020,11 +2020,11 @@ const Admin = () => {
   }
 
   return (
-    <div className="admin-panel-root flex min-h-screen text-slate-900 relative overflow-hidden bg-gradient-to-br from-[#e0f2fe] via-[#bae6fd] to-[#e0f7fa]">
+    <div className="admin-panel-root flex min-h-screen text-[#111815] relative overflow-hidden bg-[#f6f7f6]">
       <SEO title="Admin Dashboard | Macenza" description="Macenza Admin Portal" canonicalPath="/admin" noindex={true} />
 
-      {/* Beautiful Ambient Background with Dynamic Curves and Organic Leaves (Light Blue Theme) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      {/* Ambient background hidden for clean Fernly light canvas */}
+      <div className="hidden" aria-hidden="true">
         {/* Soft Radial Lighting Gradients */}
         <div className="absolute -top-32 -left-32 w-[650px] h-[650px] bg-sky-300/35 rounded-full blur-[130px]" />
         <div className="absolute top-1/3 -right-40 w-[700px] h-[700px] bg-blue-300/30 rounded-full blur-[150px]" />
@@ -2201,23 +2201,26 @@ const Admin = () => {
 
       {/* Sidebar */}
       <aside
-        className={`glass-effect-panel fixed inset-y-0 left-0 z-[70] w-72 max-w-[85vw] flex flex-col justify-between h-full py-6 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] transition-transform duration-300 ease-in-out lg:static lg:h-screen lg:sticky lg:top-0 lg:z-0 lg:w-72 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:hidden'
+        className={`glass-effect-panel fixed inset-y-0 left-0 z-[70] w-72 max-w-[85vw] flex flex-col justify-between h-full py-5 px-4 pt-[max(1.25rem,env(safe-area-inset-top))] transition-transform duration-300 ease-in-out lg:static lg:h-screen lg:sticky lg:top-0 lg:z-0 lg:w-68 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:hidden'
           }`}
       >
-        <div className="flex flex-col gap-6 sm:gap-7 overflow-y-auto">
+        <div className="flex flex-col gap-5 overflow-y-auto">
           {/* Brand Logo & Sidebar Close / Collapse Button */}
-          <div className="glass-effect-subcard flex items-center justify-between p-2.5 rounded-2xl shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white/90 p-1 shadow-sm border border-white/80 flex items-center justify-center">
+          <div className="flex items-center justify-between px-2 py-1.5 shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] p-1.5 flex items-center justify-center">
                 <img src="/logo.svg" alt="Macenza Logo" className="w-full h-full object-contain" />
               </div>
-              <span className="text-xl font-black tracking-tight text-slate-900 uppercase">MACENZA ADMIN</span>
+              <div className="flex flex-col">
+                <span className="text-base font-bold tracking-tight text-[#111815] leading-none">MACENZA</span>
+                <span className="text-[10px] font-semibold text-[#64706a] tracking-wider uppercase mt-0.5">Admin Hub</span>
+              </div>
             </div>
             {/* Collapse button: closes drawer on mobile and collapses on desktop */}
             <button
               type="button"
               onClick={() => setIsSidebarOpen(false)}
-              className="p-1.5 rounded-full bg-white/50 hover:bg-white/90 border border-white/70 text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
+              className="p-1.5 rounded-full bg-[#f6f7f6] hover:bg-[#eaf3ee] border border-[#e6eae7] text-[#64706a] hover:text-[#14452f] transition-all cursor-pointer"
               title="Close side panel"
               aria-label="Close side panel"
             >
@@ -2226,41 +2229,47 @@ const Admin = () => {
           </div>
 
           {/* Navigation Items */}
-          <nav className="flex flex-col gap-2">
+          <nav className="flex flex-col gap-1">
+            <span className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8a9690]">
+              Menu
+            </span>
             {[
-              { id: 'Dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
-              { id: 'Jobs', label: 'Jobs', icon: <Briefcase className="w-5 h-5 text-amber-700" /> },
-              { id: 'Applications', label: 'Applications', icon: <FileText className="w-5 h-5 text-orange-600" /> },
-              { id: 'Resume Manager', label: 'Resume Manager', icon: <FileSearch className="w-5 h-5 text-cyan-600" /> },
-              { id: 'Employees', label: 'Employee Management', icon: <Users className="w-5 h-5 text-teal-600" /> },
-              { id: 'Finance', label: 'Finance & Bills', icon: <Banknote className="w-5 h-5 text-sky-600" /> },
-              { id: 'Events', label: 'Events & Birthdays', icon: <PartyPopper className="w-5 h-5 text-purple-600" /> },
-              { id: 'Analytics', label: 'Analytics', icon: <BarChart3 className="w-5 h-5 text-indigo-600" /> }
+              { id: 'Dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
+              { id: 'Jobs', label: 'Jobs', icon: <Briefcase className="w-4 h-4" /> },
+              { id: 'Applications', label: 'Applications', icon: <FileText className="w-4 h-4" /> },
+              { id: 'Resume Manager', label: 'Resume Manager', icon: <FileSearch className="w-4 h-4" /> },
+              { id: 'Employees', label: 'Employee Management', icon: <Users className="w-4 h-4" /> },
+              { id: 'Certificates', label: 'Certificates', icon: <Award className="w-4 h-4" /> },
+              { id: 'Finance', label: 'Finance & Bills', icon: <Banknote className="w-4 h-4" /> },
+              { id: 'Events', label: 'Events & Birthdays', icon: <PartyPopper className="w-4 h-4" /> },
+              { id: 'Analytics', label: 'Analytics', icon: <BarChart3 className="w-4 h-4" /> }
             ].map(item => {
               const isActive = activeTab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleTabSelect(item.id)}
-                  className={`flex items-center justify-between py-2.5 px-3.5 rounded-2xl font-bold text-sm tracking-wide transition-all duration-200 group whitespace-nowrap cursor-pointer ${isActive
-                    ? 'bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 text-white font-extrabold shadow-[0_8px_20px_-3px_rgba(37,99,235,0.45)] ring-1 ring-white/30'
-                    : 'bg-white/20 hover:bg-white/40 backdrop-blur-xl border border-white/40 text-slate-700 hover:text-slate-900 shadow-xs hover:shadow-md'
+                  className={`flex items-center justify-between py-2.5 px-3.5 rounded-xl text-[13px] tracking-tight transition-all duration-150 group whitespace-nowrap cursor-pointer ${isActive
+                    ? 'bg-[#eaf3ee] text-[#14452f] font-bold border border-[#d0e5d9]'
+                    : 'text-[#525d57] hover:bg-[#f4f6f4] hover:text-[#111815] font-medium border border-transparent'
                     }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={`transition-transform duration-200 group-hover:scale-110 ${isActive ? 'text-white' : ''}`}>
+                    <span className={`transition-colors ${isActive ? 'text-[#14452f]' : 'text-[#738079] group-hover:text-[#14452f]'}`}>
                       {item.icon}
                     </span>
                     <span>{item.label}</span>
                   </div>
                   {isActive && (
-                    <div className="w-6 h-6 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center text-white shrink-0 ml-2">
-                      <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
-                    </div>
+                    <span className="w-1.5 h-5 rounded-full bg-[#14452f] shrink-0 ml-2" />
                   )}
                 </button>
               );
             })}
+
+            <span className="px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8a9690]">
+              General
+            </span>
 
             {/* Sanity Studio Link */}
             <a
@@ -2270,10 +2279,13 @@ const Admin = () => {
               onClick={() => {
                 if (typeof window !== 'undefined' && window.innerWidth < 1024) setIsSidebarOpen(false);
               }}
-              className="flex items-center gap-3 py-2.5 px-3.5 rounded-2xl font-bold text-sm tracking-wide transition-all duration-200 bg-white/20 hover:bg-white/40 backdrop-blur-xl border border-white/40 text-slate-700 hover:text-blue-700 shadow-xs hover:shadow-md group whitespace-nowrap mt-2 pt-3"
+              className="flex items-center justify-between py-2.5 px-3.5 rounded-xl font-medium text-[13px] transition-all duration-150 text-[#525d57] hover:bg-[#f4f6f4] hover:text-[#14452f] group whitespace-nowrap"
             >
-              <span className="text-lg group-hover:scale-110 transition-transform duration-200">📝</span>
-              <span>Blog Editor</span>
+              <span className="flex items-center gap-3">
+                <span className="text-base">📝</span>
+                <span>Blog Editor</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#8a9690] group-hover:text-[#14452f]" />
             </a>
 
             {/* Sign Out Admin Button */}
@@ -2283,21 +2295,27 @@ const Admin = () => {
                 if (typeof window !== 'undefined' && window.innerWidth < 1024) setIsSidebarOpen(false);
                 handleSignOut();
               }}
-              className="flex items-center gap-3 py-2.5 px-3.5 rounded-2xl font-bold text-sm tracking-wide transition-all duration-200 bg-rose-50/60 hover:bg-rose-100/80 backdrop-blur-md border border-rose-200/60 text-rose-600 hover:text-rose-700 shadow-xs group whitespace-nowrap cursor-pointer mt-1"
+              className="flex items-center gap-3 py-2.5 px-3.5 rounded-xl font-semibold text-[13px] transition-all duration-150 text-[#c43b3b] hover:bg-[#feecec] group whitespace-nowrap cursor-pointer mt-0.5"
             >
-              <span className="text-lg group-hover:scale-110 transition-transform duration-200">🚪</span>
+              <span className="text-base">🚪</span>
               <span>Sign Out Admin</span>
             </button>
           </nav>
         </div>
 
-        {/* Info panel at bottom */}
-        <div className="mt-6">
-          <div className="glass-effect-subcard px-4 py-2.5 rounded-2xl flex items-center justify-between text-slate-600 shadow-xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Live Database</span>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.7)]"></span>
-              <span className="text-xs font-bold text-slate-800">Sync Active</span>
+        {/* Info panel at bottom - Fernly-inspired dark forest green card */}
+        <div className="mt-4">
+          <div className="admin-fernly-featured p-4 rounded-2xl flex flex-col gap-2.5 relative overflow-hidden">
+            <div className="pointer-events-none absolute -right-6 -bottom-6 w-24 h-24 rounded-full border border-white/10" />
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-200">Live Database</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            </div>
+            <div className="text-sm font-bold text-white leading-snug">
+              Macenza Sync Active
+            </div>
+            <div className="w-full bg-white/15 h-1.5 rounded-full overflow-hidden">
+              <div className="bg-emerald-300 h-full w-4/5 rounded-full" />
             </div>
           </div>
         </div>
@@ -2305,7 +2323,7 @@ const Admin = () => {
 
       {/* Main Workspace */}
       <main className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        {/* Topbar - Boxless Seamless Header */}
+        {/* Topbar - Mobile */}
         <AdminMobileHeader
           activeTab={activeTab}
           onOpenSidebar={() => setIsSidebarOpen(true)}
@@ -2313,55 +2331,94 @@ const Admin = () => {
           userEmail={user?.email || 'admin@macenza.com'}
         />
 
-        {/* Desktop Topbar - Boxless Seamless Header (Hidden on mobile < md) */}
-        <header className="hidden md:flex h-16 sm:h-20 bg-transparent px-3 sm:px-6 lg:px-10 items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+        {/* Desktop Topbar - Clean White Bar (Hidden on mobile < md) */}
+        <header className="hidden md:flex h-16 sm:h-[72px] bg-white border-b border-[#e6eae7] px-4 sm:px-6 lg:px-8 items-center justify-between shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
             {/* Open / Close Side Panel Button */}
             <button
               type="button"
               onClick={() => setIsSidebarOpen(prev => !prev)}
-              className="px-3.5 py-2 rounded-2xl bg-white/25 hover:bg-white/45 backdrop-blur-xl border border-white/50 text-slate-800 shadow-xs flex items-center gap-2 transition-all active:scale-95 shrink-0 cursor-pointer"
+              className="px-3.5 py-2 rounded-full bg-[#f6f7f6] hover:bg-[#eaf3ee] border border-[#e6eae7] text-[#111815] flex items-center gap-2 transition-all active:scale-95 shrink-0 cursor-pointer"
               title={isSidebarOpen ? "Close side panel" : "Open side panel"}
               aria-label={isSidebarOpen ? "Close side panel" : "Open side panel"}
             >
-              <Menu className="w-4 h-4 text-slate-800" />
-              <span className="hidden sm:inline text-xs font-bold text-slate-800">
+              <Menu className="w-4 h-4 text-[#14452f]" />
+              <span className="hidden sm:inline text-xs font-semibold text-[#111815]">
                 {isSidebarOpen ? 'Hide Menu' : 'Menu'}
               </span>
             </button>
 
-            <h2 className="text-sm sm:text-lg lg:text-2xl font-black tracking-tight text-slate-900 flex items-center gap-1.5 sm:gap-2.5 truncate">
-              <span className="hidden md:inline">MACENZA CAREERS HUB</span>
-              <span className="md:hidden">MACENZA</span>
-              <span className="text-sky-500/60 font-normal">|</span>
-              <span className="text-blue-600 italic text-xs sm:text-base lg:text-lg font-bold truncate">{activeTab}</span>
+            <h2 className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-[#111815] flex items-center gap-2 truncate">
+              <span className="hidden md:inline text-[#64706a] font-medium">Macenza Console</span>
+              <span className="hidden md:inline text-[#cdd8d1]">/</span>
+              <span className="text-[#14452f] font-bold truncate">{activeTab}</span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-6 shrink-0">
-            <div className="px-3.5 py-1.5 rounded-2xl bg-white/25 backdrop-blur-xl border border-white/50 shadow-sm shadow-sky-500/10 flex items-center gap-2.5 text-slate-700 font-semibold text-xs sm:text-sm">
-              <div className="w-6 h-6 rounded-lg bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-600">
-                <CalendarDays className="w-3.5 h-3.5" />
-              </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="px-3.5 py-1.5 rounded-full bg-[#f6f7f6] border border-[#e6eae7] flex items-center gap-2 text-[#39453f] font-medium text-xs">
+              <CalendarDays className="w-3.5 h-3.5 text-[#14452f]" />
               <span>
                 {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
+
+            <div className="hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full bg-[#f6f7f6] border border-[#e6eae7]">
+              <div className="w-7 h-7 rounded-full bg-[#14452f] text-white flex items-center justify-center text-xs font-bold">
+                {(user?.email || 'A').charAt(0).toUpperCase()}
+              </div>
+              <div className="flex flex-col leading-tight">
+                <span className="text-xs font-bold text-[#111815]">Admin</span>
+                <span className="text-[10px] text-[#64706a] truncate max-w-[140px]">{user?.email || 'admin@macenza.com'}</span>
+              </div>
+            </div>
           </div>
         </header>
 
-        {/* Work Area - Transparent background to reveal blue canvas curves and leaves */}
-        <div className="admin-mobile-content-area flex-1 p-3 sm:p-6 lg:p-10 bg-transparent overflow-y-auto overflow-x-hidden pb-24 md:pb-10" data-lenis-prevent>
+        {/* Work Area */}
+        <div className="admin-mobile-content-area flex-1 p-3.5 sm:p-6 lg:p-8 bg-[#f6f7f6] overflow-y-auto overflow-x-hidden pb-24 md:pb-10" data-lenis-prevent>
           {error && (
-            <div className="bg-amber-500/10 border border-amber-400/40 p-4 rounded-2xl mb-8 flex items-center gap-3 text-amber-200 font-bold text-sm">
-              <span className="w-3 h-3 bg-amber-400 rounded-full animate-ping"></span>
-              {error} - Fallback mock-data environment activated for premium demonstration.
+            <div className="bg-[#fef6e6] border border-[#f8e2b8] p-4 rounded-2xl mb-6 flex items-center gap-3 text-[#b4690e] font-semibold text-sm">
+              <span className="w-2.5 h-2.5 bg-[#b4690e] rounded-full animate-ping"></span>
+              {error} - Fallback mock-data environment activated for demonstration.
             </div>
           )}
 
           {/* Tab 1: Dashboard Overview */}
           {activeTab === 'Dashboard' && (
-            <div className="flex flex-col gap-6 sm:gap-8 max-w-[1600px] mx-auto w-full pb-10">
+            <div className="flex flex-col gap-5 sm:gap-6 max-w-[1600px] mx-auto w-full pb-10">
+              {/* Fernly-style Dashboard Title & Quick Actions Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h1 className="text-2xl sm:text-[28px] font-bold text-[#111815] tracking-tight leading-tight">
+                    Dashboard
+                  </h1>
+                  <p className="text-xs sm:text-sm text-[#64706a] font-medium mt-0.5">
+                    Everything your recruitment & operations team is managing, in one calm place.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2.5 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingJobId(null);
+                      setJobForm(initialJobForm);
+                      handleTabSelect('Jobs');
+                    }}
+                    className="px-4 py-2.5 rounded-full bg-[#14452f] hover:bg-[#0f3624] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Job
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleTabSelect('Applications')}
+                    className="px-4 py-2.5 rounded-full bg-white hover:bg-[#f2f5f3] border border-[#dce2de] text-[#111815] text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+                  >
+                    <Users className="w-3.5 h-3.5 text-[#14452f]" /> View Applicants
+                  </button>
+                </div>
+              </div>
+
               {/* Modern Executive KPI Metrics */}
               <DashboardKpiMetrics
                 jobs={jobs}
@@ -2402,201 +2459,83 @@ const Admin = () => {
 
           {/* Tab 2: Job Posting CRUD Manager */}
           {activeTab === 'Jobs' && (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-stretch min-h-full xl:h-[calc(100vh-200px)] max-w-[1600px] mx-auto w-full">
-              {/* Left Column: Form to create/edit jobs */}
-              <div data-lenis-prevent className="xl:col-span-5 bg-white/60 backdrop-blur-md border border-white/60 p-5 sm:p-7 rounded-3xl shadow-sm flex flex-col gap-6 overflow-y-auto">
-                <div>
-                  <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    {editingJobId ? 'Edit Job Posting' : 'Create New Job'}
-                  </h4>
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">
-                    {editingJobId ? 'Modify role criteria and publishing status' : 'Publish open career positions to attract candidates'}
-                  </p>
+            <div className="flex flex-col gap-6 max-w-[1600px] mx-auto w-full pb-10">
+              {/* Top Summary Cards: Active Jobs, Total Posts, Total Openings, Drafts */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <div className="admin-fernly-featured rounded-[20px] p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+                  <div className="pointer-events-none absolute -right-6 -bottom-6 w-24 h-24 rounded-full border border-white/10" />
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-white/85">Active Jobs</span>
+                    <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-white">
+                      <Briefcase className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="text-3xl font-bold text-white tracking-tight my-2">
+                    {jobs.filter(j => (j.status || '').toLowerCase() === 'active').length}
+                  </div>
+                  <span className="text-[11px] font-medium text-emerald-100/85">Live on Careers page</span>
                 </div>
 
-                {jobFormSuccess && (
-                  <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-2xl text-xs sm:text-sm flex items-center gap-2 shadow-xs">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0" /> {jobFormSuccess}
-                  </div>
-                )}
-
-                <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Job Title</label>
-                      <input
-                        type="text"
-                        name="title"
-                        value={jobForm.title}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                        required
-                        placeholder="e.g. Frontend Engineer"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Department</label>
-                      <input
-                        type="text"
-                        name="department"
-                        value={jobForm.department}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                        required
-                        placeholder="e.g. Engineering"
-                      />
+                <div className="bg-white border border-[#e6eae7] rounded-[20px] p-4 sm:p-5 flex flex-col justify-between shadow-[0_1px_3px_rgba(16,24,40,0.04)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#39453f]">Total Job Posts</span>
+                    <div className="w-8 h-8 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
+                      <FileText className="w-4 h-4" />
                     </div>
                   </div>
+                  <div className="text-3xl font-bold text-[#111815] tracking-tight my-2">
+                    {jobs.length}
+                  </div>
+                  <span className="text-[11px] font-medium text-[#64706a]">All published &amp; draft roles</span>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Salary Range</label>
-                      <input
-                        type="text"
-                        name="salary"
-                        value={jobForm.salary}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                        placeholder="e.g. $80k - $100k"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Employment Type</label>
-                      <select
-                        name="employmentType"
-                        value={jobForm.employmentType}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors cursor-pointer"
-                      >
-                        <option value="Full Time">Full Time</option>
-                        <option value="Part Time">Part Time</option>
-                        <option value="Internship">Internship</option>
-                        <option value="Contract">Contract</option>
-                      </select>
+                <div className="bg-white border border-[#e6eae7] rounded-[20px] p-4 sm:p-5 flex flex-col justify-between shadow-[0_1px_3px_rgba(16,24,40,0.04)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#39453f]">Total Openings</span>
+                    <div className="w-8 h-8 rounded-xl bg-[#eaf3ee] border border-[#d6e7dd] flex items-center justify-center text-[#14452f]">
+                      <Users className="w-4 h-4" />
                     </div>
                   </div>
+                  <div className="text-3xl font-bold text-[#111815] tracking-tight my-2">
+                    {jobs.reduce((sum, j) => sum + (parseInt(j.openings, 10) || 1), 0)}
+                  </div>
+                  <span className="text-[11px] font-medium text-[#64706a]">Available vacancies</span>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Location</label>
-                      <input
-                        type="text"
-                        name="location"
-                        value={jobForm.location}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                        required
-                        placeholder="e.g. Remote / Hybrid"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Experience Required</label>
-                      <input
-                        type="text"
-                        name="experience"
-                        value={jobForm.experience}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                        placeholder="e.g. 3+ Years"
-                      />
+                <div className="bg-white border border-[#e6eae7] rounded-[20px] p-4 sm:p-5 flex flex-col justify-between shadow-[0_1px_3px_rgba(16,24,40,0.04)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#39453f]">Draft Postings</span>
+                    <div className="w-8 h-8 rounded-xl bg-[#fef6e6] border border-[#f8e2b8] flex items-center justify-center text-[#b4690e]">
+                      <Clock className="w-4 h-4" />
                     </div>
                   </div>
+                  <div className="text-3xl font-bold text-[#111815] tracking-tight my-2">
+                    {jobs.filter(j => (j.status || '').toLowerCase() !== 'active').length}
+                  </div>
+                  <span className="text-[11px] font-medium text-[#64706a]">Saved / unpublished</span>
+                </div>
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Skills Required (Comma separated)</label>
-                      <input
-                        type="text"
-                        name="skills"
-                        value={jobForm.skills}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                        placeholder="React, CSS, Node"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Number of Openings</label>
-                      <input
-                        type="number"
-                        name="openings"
-                        value={jobForm.openings}
-                        onChange={handleJobFormChange}
-                        min="1"
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors placeholder:text-slate-400"
-                      />
-                    </div>
+              {/* Horizontal Section: Create / Edit Job Posting */}
+              <div className="bg-white border border-[#e6eae7] p-5 sm:p-7 rounded-[22px] shadow-[0_1px_3px_rgba(16,24,40,0.04)] flex flex-col gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#eef1ef]">
+                  <div>
+                    <h4 className="text-lg sm:text-xl font-bold text-[#111815] tracking-tight">
+                      {editingJobId ? 'Edit Job Posting' : 'Create New Job'}
+                    </h4>
+                    <p className="text-xs text-[#64706a] font-medium mt-0.5">
+                      {editingJobId ? 'Modify role criteria and publishing status' : 'Publish open career positions to attract candidates'}
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Application Deadline</label>
-                      <input
-                        type="date"
-                        name="deadline"
-                        value={jobForm.deadline}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Status</label>
-                      <select
-                        name="status"
-                        value={jobForm.status}
-                        onChange={handleJobFormChange}
-                        className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors cursor-pointer"
-                      >
-                        <option value="Active">Active</option>
-                        <option value="Draft">Draft</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Job Description</label>
-                    <textarea
-                      name="description"
-                      value={jobForm.description}
-                      onChange={handleJobFormChange}
-                      rows="3"
-                      className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors resize-none placeholder:text-slate-400"
-                      required
-                      placeholder="Enter detailed job overview..."
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Responsibilities (Line separated)</label>
-                    <textarea
-                      name="requirements"
-                      value={jobForm.requirements}
-                      onChange={handleJobFormChange}
-                      rows="3"
-                      className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors resize-none placeholder:text-slate-400"
-                      placeholder="e.g. Design sleek components&#10;Implement API routers"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">Skills & Requirements</label>
-                    <textarea
-                      name="benefits"
-                      value={jobForm.benefits}
-                      onChange={handleJobFormChange}
-                      rows="3"
-                      className="bg-white/80 border border-slate-200 p-3 rounded-xl text-slate-900 font-semibold text-xs sm:text-sm outline-none focus:border-cyan-500 focus:bg-white transition-colors resize-none placeholder:text-slate-400"
-                      placeholder="e.g. Strong React understanding&#10;Good team collaboration"
-                    />
-                  </div>
-
-                  {/* Buttons */}
-                  <div className="flex flex-col gap-2 mt-4">
+                  {/* Quick Header Action Buttons */}
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {editingJobId ? (
-                      <div className="flex gap-3">
+                      <>
                         <button
                           type="button"
                           onClick={() => handlePostJob()}
-                          className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md active:scale-98 cursor-pointer"
+                          className="bg-[#14452f] hover:bg-[#0f3624] text-white px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm active:scale-98 cursor-pointer"
                         >
                           Update Job
                         </button>
@@ -2606,78 +2545,252 @@ const Admin = () => {
                             setEditingJobId(null);
                             setJobForm(initialJobForm);
                           }}
-                          className="bg-white/80 hover:bg-white text-slate-700 border border-slate-200 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer shadow-xs"
+                          className="bg-[#f6f7f6] hover:bg-[#eef1ef] text-[#39453f] border border-[#dce2de] px-4 py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer"
                         >
                           Cancel
                         </button>
-                      </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteJob(editingJobId)}
+                          className="bg-[#feecec] border border-[#fad0d0] px-4 py-2.5 rounded-full text-[#c43b3b] hover:bg-[#fbdada] font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5 active:scale-98 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> Delete
+                        </button>
+                      </>
                     ) : (
-                      <div className="flex gap-3">
+                      <>
                         <button
                           type="button"
                           onClick={() => handlePostJob('Active')}
-                          className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md active:scale-98 cursor-pointer"
+                          className="bg-[#14452f] hover:bg-[#0f3624] text-white px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm active:scale-98 cursor-pointer flex items-center gap-1.5"
                         >
-                          Post Job
+                          <Plus className="w-4 h-4" /> Post Job
                         </button>
                         <button
                           type="button"
                           onClick={() => handlePostJob('Draft')}
-                          className="bg-white/80 hover:bg-white text-slate-700 border border-slate-200 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer shadow-xs"
+                          className="bg-[#f6f7f6] hover:bg-[#eef1ef] text-[#39453f] border border-[#dce2de] px-4 py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer"
                         >
                           Save Draft
                         </button>
-                      </div>
+                      </>
                     )}
-                    {editingJobId && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteJob(editingJobId)}
-                        className="w-full bg-rose-50 border border-rose-200 py-3 rounded-xl text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm tracking-wide transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+                  </div>
+                </div>
+
+                {jobFormSuccess && (
+                  <div className="p-3.5 bg-[#e8f5ee] border border-[#c7e6d5] text-[#156b43] font-semibold rounded-2xl text-xs sm:text-sm flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#156b43] shrink-0" /> {jobFormSuccess}
+                  </div>
+                )}
+
+                <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+                  {/* Horizontal Grid Row 1 & 2 */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Job Title</label>
+                      <input
+                        type="text"
+                        name="title"
+                        value={jobForm.title}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors placeholder:text-[#8a9690]"
+                        required
+                        placeholder="e.g. Frontend Engineer"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Department</label>
+                      <input
+                        type="text"
+                        name="department"
+                        value={jobForm.department}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors placeholder:text-[#8a9690]"
+                        required
+                        placeholder="e.g. Engineering"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Salary Range</label>
+                      <input
+                        type="text"
+                        name="salary"
+                        value={jobForm.salary}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors placeholder:text-[#8a9690]"
+                        placeholder="e.g. $80k - $100k"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Employment Type</label>
+                      <select
+                        name="employmentType"
+                        value={jobForm.employmentType}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors cursor-pointer"
                       >
-                        <Trash2 className="w-4 h-4" /> Delete Job Posting
-                      </button>
-                    )}
+                        <option value="Full Time">Full Time</option>
+                        <option value="Part Time">Part Time</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Contract">Contract</option>
+                      </select>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Location</label>
+                      <input
+                        type="text"
+                        name="location"
+                        value={jobForm.location}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors placeholder:text-[#8a9690]"
+                        required
+                        placeholder="e.g. Remote / Hybrid"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Experience Required</label>
+                      <input
+                        type="text"
+                        name="experience"
+                        value={jobForm.experience}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors placeholder:text-[#8a9690]"
+                        placeholder="e.g. 3+ Years"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Application Deadline</label>
+                      <input
+                        type="date"
+                        name="deadline"
+                        value={jobForm.deadline}
+                        onChange={handleJobFormChange}
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="flex flex-col gap-1.5">
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Openings</label>
+                        <input
+                          type="number"
+                          name="openings"
+                          value={jobForm.openings}
+                          onChange={handleJobFormChange}
+                          min="1"
+                          className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Status</label>
+                        <select
+                          name="status"
+                          value={jobForm.status}
+                          onChange={handleJobFormChange}
+                          className="bg-[#f9faf9] border border-[#dce2de] p-3 rounded-xl text-[#111815] font-medium text-xs sm:text-sm outline-none focus:border-[#14452f] focus:bg-white transition-colors cursor-pointer"
+                        >
+                          <option value="Active">Active</option>
+                          <option value="Draft">Draft</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Full-width Spacious Row for Skills (Comma separated) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">
+                      Skills (Comma separated)
+                    </label>
+                    <textarea
+                      name="skills"
+                      value={jobForm.skills}
+                      onChange={handleJobFormChange}
+                      rows="2"
+                      className="bg-[#f9faf9] border border-[#dce2de] p-3.5 rounded-xl text-[#111815] font-medium text-xs sm:text-sm leading-relaxed outline-none focus:border-[#14452f] focus:bg-white transition-colors resize-y min-h-[76px] placeholder:text-[#8a9690]"
+                      placeholder="React, TypeScript, Next.js, Node.js, PostgreSQL, Tailwind CSS, REST APIs..."
+                    />
+                  </div>
+
+                  {/* Spacious Responsive Grid for Long-Text Fields */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="md:col-span-2 lg:col-span-1 flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Job Description</label>
+                      <textarea
+                        name="description"
+                        value={jobForm.description}
+                        onChange={handleJobFormChange}
+                        rows="5"
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3.5 rounded-xl text-[#111815] font-medium text-xs sm:text-sm leading-relaxed outline-none focus:border-[#14452f] focus:bg-white transition-colors resize-y min-h-[140px] placeholder:text-[#8a9690]"
+                        required
+                        placeholder="Enter detailed job overview, role expectations, and team context..."
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Responsibilities (Line separated)</label>
+                      <textarea
+                        name="requirements"
+                        value={jobForm.requirements}
+                        onChange={handleJobFormChange}
+                        rows="5"
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3.5 rounded-xl text-[#111815] font-medium text-xs sm:text-sm leading-relaxed outline-none focus:border-[#14452f] focus:bg-white transition-colors resize-y min-h-[140px] placeholder:text-[#8a9690]"
+                        placeholder="e.g. Design scalable UI components&#10;Build and maintain backend APIs&#10;Collaborate with product &amp; design"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#39453f]">Skills &amp; Requirements</label>
+                      <textarea
+                        name="benefits"
+                        value={jobForm.benefits}
+                        onChange={handleJobFormChange}
+                        rows="5"
+                        className="bg-[#f9faf9] border border-[#dce2de] p-3.5 rounded-xl text-[#111815] font-medium text-xs sm:text-sm leading-relaxed outline-none focus:border-[#14452f] focus:bg-white transition-colors resize-y min-h-[140px] placeholder:text-[#8a9690]"
+                        placeholder="e.g. 3+ years experience with React&#10;Strong problem-solving &amp; communication skills"
+                      />
+                    </div>
                   </div>
                 </form>
               </div>
 
-              {/* Right Column: List of posted jobs */}
-              <div data-lenis-prevent className="xl:col-span-7 bg-white/60 backdrop-blur-md border border-white/60 p-5 sm:p-7 rounded-3xl shadow-sm flex flex-col gap-6 overflow-y-auto">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
+              {/* Bottom Section: Active Postings List */}
+              <div className="bg-white border border-[#e6eae7] p-5 sm:p-7 rounded-[22px] shadow-[0_1px_3px_rgba(16,24,40,0.04)] flex flex-col gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#eef1ef]">
                   <div>
-                    <h4 className="text-xl font-black text-slate-900 tracking-tight">Active Postings List</h4>
-                    <p className="text-xs text-slate-500 font-medium">Currently active career opportunities ({jobs.length})</p>
+                    <h4 className="text-lg sm:text-xl font-bold text-[#111815] tracking-tight">Active Postings List</h4>
+                    <p className="text-xs text-[#64706a] font-medium">Currently active &amp; draft career opportunities ({jobs.length})</p>
                   </div>
+                  <span className="text-xs font-semibold text-[#14452f] bg-[#eaf3ee] border border-[#cfe4d8] px-3 py-1 rounded-full self-start sm:self-auto">
+                    {jobs.filter(j => (j.status || '').toLowerCase() === 'active').length} Active / {jobs.length} Total
+                  </span>
                 </div>
 
-                <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {jobs.map(job => (
                     <div
                       key={job._id}
                       className={`p-4 sm:p-5 rounded-2xl transition-all duration-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 ${editingJobId === job._id
-                        ? 'border border-cyan-500 bg-cyan-50/70 shadow-md ring-1 ring-cyan-400'
-                        : 'bg-white/70 border border-slate-200/80 hover:bg-white/95 hover:shadow-xs'
+                        ? 'border border-[#14452f] bg-[#eaf3ee]/50 shadow-sm ring-1 ring-[#14452f]/30'
+                        : 'bg-[#f9faf9] border border-[#e6eae7] hover:bg-white hover:border-[#cdd8d1]'
                         }`}
                     >
-                      <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-col gap-1.5 min-w-0">
                         <div className="flex items-center gap-2.5 flex-wrap">
-                          <h5 className="text-base font-bold text-slate-900">{job.title}</h5>
+                          <h5 className="text-base font-bold text-[#111815]">{job.title}</h5>
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${job.status === 'Active'
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${job.status === 'Active'
+                              ? 'bg-[#e8f5ee] text-[#156b43] border border-[#c7e6d5]'
+                              : 'bg-[#fef6e6] text-[#b4690e] border border-[#f8e2b8]'
                               }`}
                           >
                             {job.status}
                           </span>
                         </div>
-                        <p className="text-xs font-semibold text-slate-600">
+                        <p className="text-xs font-medium text-[#64706a]">
                           {job.department} &bull; {job.location} &bull; {job.employmentType}
                         </p>
                         <div className="flex flex-wrap gap-1.5 mt-1">
                           {job.skills && job.skills.split(',').map((skill, index) => (
-                            <span key={index} className="text-[11px] bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md font-medium text-slate-700">
+                            <span key={index} className="text-[11px] bg-white border border-[#e6eae7] px-2 py-0.5 rounded-md font-medium text-[#39453f]">
                               {skill.trim()}
                             </span>
                           ))}
@@ -2687,14 +2800,14 @@ const Admin = () => {
                       <div className="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
                         <button
                           onClick={() => handleEditJobClick(job)}
-                          className="p-2.5 hover:bg-slate-100 rounded-xl text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                          className="p-2.5 bg-white border border-[#e6eae7] hover:bg-[#eaf3ee] hover:border-[#cfe4d8] rounded-xl text-[#39453f] hover:text-[#14452f] transition-colors cursor-pointer"
                           title="Edit Job"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteJob(job._id)}
-                          className="p-2.5 text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+                          className="p-2.5 bg-white border border-[#e6eae7] text-[#c43b3b] hover:bg-[#feecec] hover:border-[#fad0d0] rounded-xl transition-colors cursor-pointer"
                           title="Delete Job"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -2703,8 +2816,8 @@ const Admin = () => {
                     </div>
                   ))}
                   {jobs.length === 0 && (
-                    <p className="text-sm text-slate-400 italic text-center p-8">
-                      No job postings found. Create one using the form on the left.
+                    <p className="md:col-span-2 text-sm text-[#8a9690] italic text-center p-8">
+                      No job postings found. Create one using the form above.
                     </p>
                   )}
                 </div>
@@ -4112,6 +4225,14 @@ const Admin = () => {
               jobs={jobs}
               applications={applications}
               onNavigateTab={handleTabSelect}
+            />
+          )}
+
+          {/* Certificates Management Tab */}
+          {activeTab === 'Certificates' && (
+            <CertificateManagement
+              employees={employees}
+              getProfilePicture={getProfilePicture}
             />
           )}
 

@@ -64,8 +64,8 @@ const AdminMobileBottomNav = ({
               type="button"
               onClick={() => onSelectTab(item.id)}
               className={`relative flex items-center justify-center transition-all duration-300 select-none cursor-pointer ${isActive
-                ? 'bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-white font-bold shadow-md shadow-blue-500/35 rounded-full px-4 py-2 gap-1.5 ring-1 ring-white/40'
-                : 'p-2.5 rounded-full text-slate-700 hover:text-slate-900 hover:bg-white/35'
+                ? 'bg-[#14452f] text-white font-bold shadow-md shadow-[#14452f]/25 rounded-full px-4 py-2 gap-1.5'
+                : 'p-2.5 rounded-full text-[#64706a] hover:text-[#111815] hover:bg-[#f2f5f3]'
                 }`}
               style={{ minHeight: '44px' }}
               aria-label={`Go to ${item.label}`}
@@ -79,9 +79,9 @@ const AdminMobileBottomNav = ({
 
                 {item.badge !== null && (
                   <span
-                    className={`absolute -top-1.5 -right-2 text-[9px] font-black rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center border shadow-xs ${isActive
-                      ? 'bg-white text-blue-600 border-white'
-                      : 'bg-blue-600 text-white border-white'
+                    className={`absolute -top-1.5 -right-2 text-[9px] font-bold rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center border shadow-xs ${isActive
+                      ? 'bg-white text-[#14452f] border-white'
+                      : 'bg-[#14452f] text-white border-white'
                       }`}
                   >
                     {item.badge > 99 ? '99+' : item.badge}
